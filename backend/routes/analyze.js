@@ -1,6 +1,14 @@
+const { data: { user }, error: userError } =
+  await supabase.auth.getUser();
+
+if (userError || !user) {
+  throw new Error("User not authenticated");
+}
+
 const { data, error } = await supabase
-  .from("journal_entries")
+  .from("journal_analysis")
   .insert({
+    user_id: user.id,
     journal,
     productivity_score: aiResult.productivityScore,
     summary: aiResult.summary,
@@ -12,5 +20,5 @@ const { data, error } = await supabase
   })
   .select();
 
-console.log("SUPABASE INSERT DATA:", data);
-console.log("SUPABASE INSERT ERROR:", error);
+console.log("INSERT DATA:", data);
+console.log("INSERT ERROR:", error);
