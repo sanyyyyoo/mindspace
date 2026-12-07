@@ -133,7 +133,7 @@ app.post("/analyze", requireAuthUser, async (req, res) => {
     console.log("🧠 Calling Groq AI...");
 
     const completion = await groq.chat.completions.create({
-      model: "llama-3.1-8b-instant",
+      model: "model: "openai/gpt-oss-20b",
       messages: [
         {
           role: "system",
