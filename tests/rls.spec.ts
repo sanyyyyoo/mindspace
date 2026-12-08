@@ -42,8 +42,6 @@ test.describe.serial("Mindspace RLS tests", () => {
         summary: "RLS test",
         feedback: "Test feedback",
         categories: ["testing"],
-        sleep_hours: 7,
-        study_hours: 2,
         activity: "testing",
       })
       .select()
@@ -107,8 +105,6 @@ test.describe.serial("Mindspace RLS tests", () => {
         summary: "RLS test",
         feedback: "Test",
         categories: ["testing"],
-        sleep_hours: 7,
-        study_hours: 1,
         activity: "testing",
       })
       .select();
